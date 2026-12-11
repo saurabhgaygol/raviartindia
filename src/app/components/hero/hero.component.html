@@ -1,0 +1,60 @@
+<section #host class="hero" id="hero"
+         [class.dragging]="dragging()"
+         (mousemove)="onMouseMove($event, host)"
+         (mouseleave)="onMouseLeave()"
+         (dragover)="onDragOver($event)"
+         (dragleave)="onDragLeave()"
+         (drop)="onDrop($event)"
+         (document:paste)="onPaste($event)">
+
+  <div class="hero-art" [style.translate]="artShift()">
+    <img #heroImg alt="Golden Lord Ganesha seated on an ornate throne">
+  </div>
+
+  <div class="sparks">
+    @for (spark of sparks; track $index) {
+      <span class="spark"
+            [style.width]="spark.size"
+            [style.height]="spark.size"
+            [style.left]="spark.left"
+            [style.opacity]="spark.opacity"
+            [style.animation-duration]="spark.duration"
+            [style.animation-delay]="spark.delay"></span>
+    }
+  </div>
+
+  <svg class="deco"><use href="#lotus"/></svg>
+
+  @if (showHint()) {
+    <button class="hero-hint" (click)="pickFile()">
+      <i class="ti ti-photo-plus"></i>Apni photo lagao (Ctrl+V)
+    </button>
+  }
+  <input #heroFile type="file" accept="image/*" hidden (change)="onFileChosen()">
+
+  <div class="wrap hero-copy">
+    <div class="inner">
+      <!-- index badalne par ye block dobara banta hai, isliye swap animation har baar chalti hai -->
+      @for (s of [slide()]; track index()) {
+        <div class="swap">
+          <div class="eyebrow">{{ s.eyebrow }}</div>
+          <h1>{{ s.titleTop }}<br><span>{{ s.titleGold }}</span></h1>
+          <p>{{ s.sub }}</p>
+        </div>
+      }
+
+      <div class="btn-row">
+        <a class="gbtn" href="#products">Shop Now <i class="ti ti-arrow-right"></i></a>
+        <a class="ghost" href="#categories">Explore Collections</a>
+      </div>
+
+      <div class="hline"><svg class="lotus"><use href="#lotus"/></svg></div>
+
+      <div class="slide">
+        <b>{{ slideNumber() }}</b>/ {{ total() }}
+        <button aria-label="Previous" (click)="go(-1)"><i class="ti ti-chevron-left"></i></button>
+        <button aria-label="Next" (click)="go(1)"><i class="ti ti-chevron-right"></i></button>
+      </div>
+    </div>
+  </div>
+</section>

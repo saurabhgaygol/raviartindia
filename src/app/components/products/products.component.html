@@ -1,0 +1,32 @@
+<section class="wrap sec" id="products">
+  <div class="sec-head" appReveal>
+    <div class="orn">
+      <h2>Our Divine Collection</h2>
+    </div>
+    <p>Handcrafted with devotion, crafted for your home</p>
+    <a class="view" href="#products">View All Products <i class="ti ti-arrow-right"></i></a>
+  </div>
+
+  <div class="products">
+    @for (product of products; track product.name) {
+    <article class="product" appReveal [revealIndex]="$index">
+      <div class="ph">
+        <img [appImgSrc]="product.key" [alt]="product.name" loading="lazy">
+        @if (product.badge) { <span class="best">{{ product.badge }}</span> }
+      </div>
+
+      <button class="wish" [class.on]="product.wished" aria-label="Wishlist" (click)="toggleWish(product)">
+        <i class="ti ti-heart"></i>
+      </button>
+
+      <div class="info">
+        <h3>{{ product.name }}</h3>
+        <div class="price">{{ product.price }}<span class="old">{{ product.oldPrice }}</span></div>
+        <button class="add" (click)="addToCart(product)">
+          <i class="ti ti-shopping-cart"></i>Add to Cart
+        </button>
+      </div>
+    </article>
+    }
+  </div>
+</section>

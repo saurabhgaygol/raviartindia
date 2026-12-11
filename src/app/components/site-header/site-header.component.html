@@ -1,0 +1,43 @@
+<header [class.small]="scroll.compactHeader()">
+  <nav class="wrap">
+    <a class="brand" href="#">
+      <img class="brand-logo" src="assets/ravilogo.png" alt="Divya Aangan logo">
+      <span>
+        <span class="brand-name">Ravi Art India</span>
+        <small>Spirituality in Every Home</small>
+      </span>
+    </a>
+
+    <div class="links">
+      @for (link of links; track link.label) {
+      <a [href]="link.href" [class.active]="link.active">
+        {{ link.label }}
+        @if (link.caret) { <i class="ti ti-chevron-down"></i> }
+      </a>
+      }
+    </div>
+
+    <div class="acts">
+      <button class="rd menu-btn" aria-label="Menu" (click)="toggleMenu()">
+        <i class="ti ti-menu-2"></i>
+      </button>
+      <a class="rd" aria-label="Search" href="#products"><i class="ti ti-search"></i></a>
+      <button class="rd hide" aria-label="Wishlist" (click)="wishlist()">
+        <i class="ti ti-heart"></i>
+      </button>
+      <button class="rd" aria-label="Login" (click)="openLogin()">
+        <i class="ti ti-user"></i>
+      </button>
+      <button class="rd" aria-label="Cart" (click)="cart.announce()">
+        <i class="ti ti-shopping-cart"></i>
+        <span class="badge" [class.pop]="cart.bump()">{{ cart.count() }}</span>
+      </button>
+    </div>
+  </nav>
+
+  <div class="mnav" [class.open]="menuOpen()">
+    @for (link of links; track link.label) {
+    <a [href]="link.href" (click)="closeMenu()">{{ link.label }}</a>
+    }
+  </div>
+</header>

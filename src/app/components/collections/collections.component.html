@@ -1,0 +1,13 @@
+<div class="wrap" id="categories">
+  <div class="cats">
+    @for (item of collections; track item.key) {
+      <a class="cat" href="#products" appReveal="zoom" [revealIndex]="$index">
+        <div class="cat-img">
+          <img [appImgSrc]="item.key" [alt]="item.name">
+        </div>
+        <strong>{{ item.name }}</strong>
+        <small>Collection</small>
+      </a>
+    }
+  </div>
+</div>

@@ -1,0 +1,32 @@
+<section class="about" id="about">
+  <div class="about-img" appReveal="left">
+    <img appImgSrc="about" alt="Golden idol in warm temple light" loading="lazy">
+  </div>
+
+  <div class="about-copy" appReveal>
+    <div class="aorn"><svg class="lotus">
+        <use href="#lotus" />
+      </svg></div>
+    <small>About Ravi Art India</small>
+    <h2>More Than an Idol,<br>A Source of Positivity</h2>
+    <p>At Ravi Art India, we bring you beautifully crafted spiritual idols that fill your home with peace, positivity
+      and
+      divine energy.</p>
+    <a class="gbtn" href="#contact">Know More <i class="ti ti-arrow-right"></i></a>
+  </div>
+
+  <div class="values" appReveal="right">
+    @for (value of values; track value.label) {
+    <div class="value">
+      @if (value.lotus) {
+      <svg class="lotus">
+        <use href="#lotus" />
+      </svg>
+      } @else {
+      <i [class]="value.icon"></i>
+      }
+      {{ value.label }}
+    </div>
+    }
+  </div>
+</section>

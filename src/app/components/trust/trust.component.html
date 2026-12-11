@@ -1,0 +1,14 @@
+<div class="wrap">
+  <div class="trust" appReveal>
+    @for (item of items; track item.line1) {
+      <div>
+        @if (item.lotus) {
+          <svg class="lotus"><use href="#lotus"/></svg>
+        } @else {
+          <i [class]="item.icon"></i>
+        }
+        <span>{{ item.line1 }}<br>{{ item.line2 }}</span>
+      </div>
+    }
+  </div>
+</div>

@@ -1,0 +1,9 @@
+<div class="bar" [style.width.%]="scroll.progress()"></div>
+
+<button class="top" [class.show]="scroll.showBackToTop()" aria-label="Back to top" (click)="scroll.toTop()">
+  <i class="ti ti-chevron-up"></i>
+</button>
+
+<a class="wa" [href]="whatsapp" aria-label="WhatsApp"><i class="ti ti-brand-whatsapp"></i></a>
+
+<div class="toast" [class.show]="toast.visible()">{{ toast.message() }}</div>

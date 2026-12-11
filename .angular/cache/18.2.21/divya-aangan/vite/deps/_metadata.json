@@ -1,0 +1,40 @@
+{
+  "hash": "b3c535d8",
+  "configHash": "0f3cbb6b",
+  "lockfileHash": "f4055f6b",
+  "browserHash": "6f32e045",
+  "optimized": {
+    "@angular/core": {
+      "src": "../../../../../../node_modules/@angular/core/fesm2022/core.mjs",
+      "file": "@angular_core.js",
+      "fileHash": "3a91cc51",
+      "needsInterop": false
+    },
+    "@angular/platform-browser": {
+      "src": "../../../../../../node_modules/@angular/platform-browser/fesm2022/platform-browser.mjs",
+      "file": "@angular_platform-browser.js",
+      "fileHash": "32517e5c",
+      "needsInterop": false
+    },
+    "@angular/common": {
+      "src": "../../../../../../node_modules/@angular/common/fesm2022/common.mjs",
+      "file": "@angular_common.js",
+      "fileHash": "2c2534ac",
+      "needsInterop": false
+    },
+    "@angular/forms": {
+      "src": "../../../../../../node_modules/@angular/forms/fesm2022/forms.mjs",
+      "file": "@angular_forms.js",
+      "fileHash": "ee4397ae",
+      "needsInterop": false
+    }
+  },
+  "chunks": {
+    "chunk-7QZORYAN": {
+      "file": "chunk-7QZORYAN.js"
+    },
+    "chunk-QHIKJHRI": {
+      "file": "chunk-QHIKJHRI.js"
+    }
+  }
+}

@@ -1,0 +1,66 @@
+:host {
+  display: block
+}
+
+.lf-logo {
+  width: auto;
+  height: 16px;
+  object-fit: contain;
+  margin-right: 0px;
+  vertical-align: middle
+}
+
+.topbar {
+  background: var(--black);
+  color: #f3e6cc;
+  font-size: 12.5px;
+  border-bottom: 1px solid rgba(232, 192, 108, .15)
+}
+
+.topbar .wrap {
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px
+}
+
+.topbar span {
+  display: flex;
+  align-items: center;
+  gap: 8px
+}
+
+.topbar i {
+  font-size: 17px;
+  color: var(--gold2)
+}
+
+.topbar .lotus {
+  width: 22px;
+  height: 15px;
+  color: var(--gold2);
+  animation: breathe 4s ease-in-out infinite
+}
+
+.topbar .mid {
+  font-weight: 500;
+  letter-spacing: .02em
+}
+
+.topbar .mid i {
+  animation: truck 3.2s ease-in-out infinite
+}
+
+@media(max-width:820px) {
+
+  .topbar .lf,
+  .topbar .rt {
+    display: none
+  }
+
+  .topbar .wrap {
+    justify-content: center;
+    height: 32px
+  }
+}

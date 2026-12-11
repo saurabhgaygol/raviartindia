@@ -1,0 +1,16 @@
+<section class="news">
+  <div class="wrap">
+    <img class="news-logo" src="assets/ravilogo.png" alt="Divya Aangan logo">
+    <div>
+      <h3>Stay Connected with Ravi Art India</h3>
+      <span>Get exclusive offers and spiritual inspirations.</span>
+    </div>
+    <form #form class="signup" (submit)="subscribe($event, form)">
+      <input type="email" placeholder="Enter your email address" required>
+      <button type="submit">Subscribe</button>
+    </form>
+  </div>
+  <svg class="big">
+    <use href="#lotus" />
+  </svg>
+</section>

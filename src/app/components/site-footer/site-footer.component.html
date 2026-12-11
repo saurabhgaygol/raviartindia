@@ -1,0 +1,38 @@
+<footer id="contact">
+  <div class="fgrid">
+    <div class="fbrand" appReveal>
+      <img class="fbrand-logo" src="assets/ravilogo.png" alt="Divya Aangan logo">
+      <b>Ravi Art India</b>
+      <small>Spirituality in Every Home</small>
+    </div>
+
+    @for (column of columns; track column.title) {
+    <div class="fl" appReveal>
+      <h4>{{ column.title }}</h4>
+      @for (link of column.links; track link.label) {
+      <a [href]="link.href">{{ link.label }}</a>
+      }
+    </div>
+    }
+
+    <div appReveal>
+      <h4>Follow Us</h4>
+      <div class="social">
+        @for (social of socials; track social.label) {
+        <a [href]="social.href" target="_blank" rel="noopener" [attr.aria-label]="social.label"><i
+            [class]="social.icon"></i></a>
+        }
+      </div>
+    </div>
+
+    <div class="fbadges" appReveal>
+      @for (badge of badges; track badge.label) {
+      <p><i [class]="badge.icon"></i>{{ badge.label }}</p>
+      }
+    </div>
+  </div>
+
+  <div class="copy">
+    © {{ year }} Ravi Art India. All Rights Reserved. &nbsp;|&nbsp; Designed with ♡ for Devotion
+  </div>
+</footer>

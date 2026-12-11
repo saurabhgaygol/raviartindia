@@ -1,0 +1,46 @@
+@if (cart.isOpen()) {
+<div class="cart-overlay" (click)="cart.close()">
+    <aside class="cart-panel" (click)="$event.stopPropagation()">
+        <div class="cart-head">
+            <h3><i class="ti ti-shopping-cart"></i> Your Cart <span class="count">({{ cart.count() }})</span></h3>
+            <button class="cart-close" aria-label="Close" (click)="cart.close()"><i class="ti ti-x"></i></button>
+        </div>
+
+        @if (cart.items().length === 0) {
+        <div class="cart-empty">
+            <i class="ti ti-shopping-cart-off"></i>
+            <p>Your cart is empty</p>
+            <span>Add a few blessings to your home</span>
+            <button class="gbtn" (click)="cart.close()">Continue Shopping</button>
+        </div>
+        } @else {
+        <div class="cart-items">
+            @for (item of cart.items(); track item.id) {
+            <div class="cart-item">
+                <img [src]="item.image" [alt]="item.name">
+                <div class="ci-info">
+                    <b>{{ item.name }}</b>
+                    <span class="ci-price">₹{{ item.price | number }}</span>
+                    <div class="ci-qty">
+                        <button (click)="cart.decrease(item.id)" aria-label="Decrease"><i
+                                class="ti ti-minus"></i></button>
+                        <span>{{ item.qty }}</span>
+                        <button (click)="cart.increase(item.id)" aria-label="Increase"><i
+                                class="ti ti-plus"></i></button>
+                    </div>
+                </div>
+                <button class="ci-remove" aria-label="Remove" (click)="cart.remove(item.id)"><i
+                        class="ti ti-trash"></i></button>
+            </div>
+            }
+        </div>
+
+        <div class="cart-foot">
+            <div class="cf-row"><span>Subtotal</span><b>₹{{ cart.subtotal() | number }}</b></div>
+            <small>Shipping and taxes calculated at checkout</small>
+            <button class="gbtn checkout-btn" (click)="checkout()">Proceed to Checkout</button>
+        </div>
+        }
+    </aside>
+</div>
+}
