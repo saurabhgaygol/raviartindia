@@ -1,0 +1,378 @@
+<div class="dash">
+    <aside class="dash-sidebar">
+        <div class="dash-brand">
+            <img src="assets/ravilogo.png" alt="Ravi Art India">
+            <div>
+                <span class="dash-brand-name">Ravi Art India</span>
+                <small>Admin Panel</small>
+            </div>
+        </div>
+
+        <nav class="dash-nav">
+            <button [class.active]="tab() === 'products'" (click)="setTab('products')">
+                <i class="ti ti-box"></i> Products
+            </button>
+            <button [class.active]="tab() === 'orders'" (click)="setTab('orders')">
+                <i class="ti ti-shopping-cart"></i> Orders
+            </button>
+            <button [class.active]="tab() === 'users'" (click)="setTab('users')">
+                <i class="ti ti-users"></i> Users
+            </button>
+        </nav>
+
+        <button class="dash-back" (click)="goHome()">
+            <i class="ti ti-arrow-left"></i> Back to Site
+        </button>
+    </aside>
+
+    <main class="dash-main">
+        <header class="dash-topbar">
+            <h1>{{ tabTitle() }}</h1>
+        </header>
+
+        @if (errorMsg()) {
+        <p class="admin-error">{{ errorMsg() }}</p>
+        }
+
+        <div class="stat-grid">
+            <div class="stat-card">
+                <div class="stat-icon products"><i class="ti ti-box"></i></div>
+                <div>
+                    <span class="stat-value">{{ products().length }}</span>
+                    <span class="stat-label">Products</span>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon orders"><i class="ti ti-shopping-cart"></i></div>
+                <div>
+                    <span class="stat-value">{{ orders().length }}</span>
+                    <span class="stat-label">Orders</span>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon revenue"><i class="ti ti-currency-rupee"></i></div>
+                <div>
+                    <span class="stat-value">₹{{ totalRevenue() }}</span>
+                    <span class="stat-label">Revenue</span>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon users"><i class="ti ti-users"></i></div>
+                <div>
+                    <span class="stat-value">{{ users().length }}</span>
+                    <span class="stat-label">Users</span>
+                </div>
+            </div>
+        </div>
+
+        @if (loading()) {
+        <p class="admin-loading">Loading...</p>
+        } @else {
+
+        @if (tab() === 'products') {
+        <section class="admin-section">
+            <div class="section-head">
+                <h2>All Products</h2>
+                <div class="head-actions">
+                    <div class="search-box">
+                        <i class="ti ti-search"></i>
+                        <input type="text" placeholder="Search products..." [ngModel]="productSearch()"
+                            (ngModelChange)="onProductSearch($event)">
+                    </div>
+                    <button class="btn-secondary" (click)="exportProducts()"><i class="ti ti-download"></i>
+                        Excel</button>
+                    <button class="btn-primary" (click)="openAddForm()">+ Add Product</button>
+                </div>
+            </div>
+
+            <div class="table-wrap">
+                <table class="admin-table">
+                    <thead>
+                        <tr>
+                            <th>Image</th>
+                            <th>Name</th>
+                            <th>Collection</th>
+                            <th>Price</th>
+                            <th>Stock</th>
+                            <th>Status</th>
+                            <th></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @for (p of pagedProducts(); track p.id) {
+                        <tr>
+                            <td><img [src]="imageUrl(p.image)" class="thumb" alt="{{ p.name }}"></td>
+                            <td>{{ p.name }}</td>
+                            <td>{{ p.collection }}</td>
+                            <td>₹{{ p.price }} @if (p.old_price) {<span class="old-price">₹{{ p.old_price }}</span>}
+                            </td>
+                            <td>{{ p.stock }}</td>
+                            <td><span class="status-pill" [class.inactive]="!p.is_active">{{ p.is_active ? 'Active' :
+                                    'Hidden' }}</span></td>
+                            <td class="actions">
+                                <button class="btn-text" (click)="openEditForm(p)">Edit</button>
+                                <button class="btn-text danger" (click)="deleteProduct(p)">Delete</button>
+                            </td>
+                        </tr>
+                        } @empty {
+                        <tr>
+                            <td colspan="7" class="empty-row">Koi product nahi mila</td>
+                        </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="pagination">
+                <button class="page-btn" [disabled]="productPage() <= 1" (click)="productPrevPage()">
+                    <i class="ti ti-chevron-left"></i> Prev
+                </button>
+                <span class="page-info">Page {{ productPage() }} of {{ productTotalPages() }}</span>
+                <button class="page-btn" [disabled]="productPage() >= productTotalPages()" (click)="productNextPage()">
+                    Next <i class="ti ti-chevron-right"></i>
+                </button>
+            </div>
+        </section>
+        }
+
+        @if (tab() === 'orders') {
+        <section class="admin-section">
+            <div class="section-head">
+                <h2>All Orders</h2>
+                <div class="head-actions">
+                    <div class="search-box">
+                        <i class="ti ti-search"></i>
+                        <input type="text" placeholder="Search orders..." [ngModel]="orderSearch()"
+                            (ngModelChange)="onOrderSearch($event)">
+                    </div>
+                    <button class="btn-secondary" (click)="exportOrders()"><i class="ti ti-download"></i> Excel</button>
+                </div>
+            </div>
+
+            <div class="table-wrap">
+                <table class="admin-table">
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>Customer</th>
+                            <th>Amount</th>
+                            <th>Status</th>
+                            <th>Date</th>
+                            <th></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @for (o of pagedOrders(); track o.id) {
+                        <tr>
+                            <td>{{ o.id }}</td>
+                            <td>{{ o.customer_full_name }}<br><small>{{ o.customer_email }}</small></td>
+                            <td>₹{{ o.amount }}</td>
+                            <td><span class="status-pill" [class.inactive]="o.status !== 'paid'">{{ o.status }}</span>
+                            </td>
+                            <td>{{ o.created_at | date: 'dd MMM yyyy, h:mm a' }}</td>
+                            <td><button class="btn-text" (click)="toggleOrder(o.id)">{{ expandedOrderId() === o.id ?
+                                    'Hide' : 'View' }}</button></td>
+                        </tr>
+                        @if (expandedOrderId() === o.id) {
+                        <tr class="order-detail-row">
+                            <td colspan="6">
+                                <div class="order-detail">
+                                    <p><strong>Ship to:</strong> {{ o.address_line }}, {{ o.city }}, {{ o.state }} - {{
+                                        o.pincode }} ({{ o.customer_phone }})</p>
+                                    <ul class="order-items">
+                                        @for (item of o.items; track item.id) {
+                                        <li>{{ item.name }} × {{ item.qty }} — ₹{{ item.price }}</li>
+                                        }
+                                    </ul>
+                                </div>
+                            </td>
+                        </tr>
+                        }
+                        } @empty {
+                        <tr>
+                            <td colspan="6" class="empty-row">Abhi tak koi order nahi aaya</td>
+                        </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="pagination">
+                <button class="page-btn" [disabled]="orderPage() <= 1" (click)="orderPrevPage()">
+                    <i class="ti ti-chevron-left"></i> Prev
+                </button>
+                <span class="page-info">Page {{ orderPage() }} of {{ orderTotalPages() }}</span>
+                <button class="page-btn" [disabled]="orderPage() >= orderTotalPages()" (click)="orderNextPage()">
+                    Next <i class="ti ti-chevron-right"></i>
+                </button>
+            </div>
+        </section>
+        }
+
+        @if (tab() === 'users') {
+        <section class="admin-section">
+            <div class="section-head">
+                <h2>All Users</h2>
+                <div class="head-actions">
+                    <div class="search-box">
+                        <i class="ti ti-search"></i>
+                        <input type="text" placeholder="Search users..." [ngModel]="userSearch()"
+                            (ngModelChange)="onUserSearch($event)">
+                    </div>
+                    <button class="btn-secondary" (click)="exportUsers()"><i class="ti ti-download"></i> Excel</button>
+                    <button class="btn-primary" (click)="openAddUserForm()">+ Add User</button>
+                </div>
+            </div>
+
+            <div class="table-wrap">
+                <table class="admin-table">
+                    <thead>
+                        <tr>
+                            <th>Name</th>
+                            <th>Email</th>
+                            <th>Role</th>
+                            <th>City</th>
+                            <th>Joined</th>
+                            <th></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @for (u of pagedUsers(); track u.id) {
+                        <tr>
+                            <td>{{ u.name }}</td>
+                            <td>{{ u.email }}</td>
+                            <td><span class="status-pill" [class.inactive]="u.role !== 'admin'">{{ u.role }}</span></td>
+                            <td>{{ u.city || '-' }}</td>
+                            <td>{{ u.created_at | date: 'dd MMM yyyy' }}</td>
+                            <td>
+                                <button class="btn-text" (click)="toggleAdmin(u)">
+                                    {{ u.role === 'admin' ? 'Remove Admin' : 'Make Admin' }}
+                                </button>
+                            </td>
+                        </tr>
+                        } @empty {
+                        <tr>
+                            <td colspan="6" class="empty-row">Koi user register nahi hua</td>
+                        </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="pagination">
+                <button class="page-btn" [disabled]="userPage() <= 1" (click)="userPrevPage()">
+                    <i class="ti ti-chevron-left"></i> Prev
+                </button>
+                <span class="page-info">Page {{ userPage() }} of {{ userTotalPages() }}</span>
+                <button class="page-btn" [disabled]="userPage() >= userTotalPages()" (click)="userNextPage()">
+                    Next <i class="ti ti-chevron-right"></i>
+                </button>
+            </div>
+        </section>
+        }
+
+        }
+    </main>
+</div>
+
+@if (showForm()) {
+<div class="admin-overlay" (click)="closeForm()">
+    <div class="admin-form-card" (click)="$event.stopPropagation()">
+        <button type="button" class="form-close" (click)="closeForm()" aria-label="Close">×</button>
+        <h3>{{ form.id ? 'Edit Product' : 'Add Product' }}</h3>
+
+        <div class="images-block">
+            <span class="field-title">Product Images</span>
+            <p class="field-hint">1 se 6 tak photos daal sakte ho — ek sath ya alag-alag karke</p>
+
+            <label class="upload-btn" for="productImagesInput">
+                <i class="ti ti-camera-plus"></i> Add Images
+            </label>
+            <input id="productImagesInput" type="file" accept="image/jpeg,image/png,image/webp" multiple hidden
+                (change)="onImagesSelected($event)">
+
+            <div class="image-grid">
+                @for (img of existingImages; track img.id) {
+                <div class="image-tile">
+                    <img [src]="imageUrl(img.image_path)" alt="Product image">
+                    <button type="button" class="remove-img" (click)="removeExistingImage(img.id)">×</button>
+                </div>
+                }
+                @for (staged of stagedImages; track staged.previewUrl; let i = $index) {
+                <div class="image-tile new">
+                    <img [src]="staged.previewUrl" alt="New image">
+                    <button type="button" class="remove-img" (click)="removeStagedImage(i)">×</button>
+                </div>
+                }
+                @if (existingImages.length === 0 && stagedImages.length === 0) {
+                <div class="image-empty">Koi image select nahi hui</div>
+                }
+            </div>
+        </div>
+
+        <label>Slug <input type="text" [(ngModel)]="form.slug" placeholder="e.g. ganesha"></label>
+        <label>Name <input type="text" [(ngModel)]="form.name" placeholder="Product name"></label>
+        <label>Collection <input type="text" [(ngModel)]="form.collection" placeholder="e.g. ganesha"></label>
+
+        <div class="form-row">
+            <label>Price <input type="number" [(ngModel)]="form.price"></label>
+            <label>Old Price <input type="number" [(ngModel)]="form.oldPrice"></label>
+        </div>
+
+        <label>Description
+            <textarea [(ngModel)]="form.description" rows="4" placeholder="Product ke baare me likho..."></textarea>
+        </label>
+
+        <div class="form-row">
+            <label>Badge <input type="text" [(ngModel)]="form.badge" placeholder="Best Seller"></label>
+            <label>Stock <input type="number" [(ngModel)]="form.stock"></label>
+        </div>
+
+        <label class="checkbox-row">
+            <input type="checkbox" [(ngModel)]="form.isActive"> Active (site par dikhega)
+        </label>
+
+        @if (errorMsg()) {
+        <p class="admin-error">{{ errorMsg() }}</p>
+        }
+
+        <div class="form-actions">
+            <button class="btn-text" (click)="closeForm()">Cancel</button>
+            <button class="btn-primary" [disabled]="saving()" (click)="saveProduct()">
+                {{ saving() ? 'Saving...' : 'Save' }}
+            </button>
+        </div>
+    </div>
+</div>
+}
+
+@if (showUserForm()) {
+<div class="admin-overlay" (click)="closeUserForm()">
+    <div class="admin-form-card" (click)="$event.stopPropagation()">
+        <button type="button" class="form-close" (click)="closeUserForm()" aria-label="Close">×</button>
+        <h3>Add User</h3>
+
+        <label>Name <input type="text" [(ngModel)]="userForm.name" placeholder="Full name"></label>
+        <label>Email <input type="email" [(ngModel)]="userForm.email" placeholder="email@example.com"></label>
+        <label>Password <input type="password" [(ngModel)]="userForm.password" placeholder="Min 8 characters"></label>
+
+        <label>Role
+            <select [(ngModel)]="userForm.role">
+                <option value="customer">Customer</option>
+                <option value="admin">Admin</option>
+            </select>
+        </label>
+
+        @if (errorMsg()) {
+        <p class="admin-error">{{ errorMsg() }}</p>
+        }
+
+        <div class="form-actions">
+            <button class="btn-text" (click)="closeUserForm()">Cancel</button>
+            <button class="btn-primary" [disabled]="savingUser()" (click)="saveUser()">
+                {{ savingUser() ? 'Saving...' : 'Save' }}
+            </button>
+        </div>
+    </div>
+</div>
+}

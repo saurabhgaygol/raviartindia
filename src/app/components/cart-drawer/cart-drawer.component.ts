@@ -13,7 +13,6 @@ export class CartDrawerComponent {
     readonly cart = inject(CartService);
 
     checkout(): void {
-        // real checkout flow baad mein wire karenge
         this.cart.close();
     }
 }

@@ -25,13 +25,46 @@
       <button class="rd hide" aria-label="Wishlist" (click)="wishlist()">
         <i class="ti ti-heart"></i>
       </button>
-      <button class="rd" aria-label="Login" (click)="openLogin()">
-        <i class="ti ti-user"></i>
-      </button>
+
       <button class="rd" aria-label="Cart" (click)="cart.announce()">
         <i class="ti ti-shopping-cart"></i>
         <span class="badge" [class.pop]="cart.bump()">{{ cart.count() }}</span>
       </button>
+
+      @if (auth.currentUser(); as user) {
+      <div class="user-menu">
+        <button class="rd user-btn" aria-label="Account" (click)="toggleUserMenu()">
+          @if (avatarUrl) {
+          <img class="user-avatar" [src]="avatarUrl" alt="Profile">
+          } @else {
+          <i class="ti ti-user-check"></i>
+          }
+        </button>
+        @if (userMenuOpen()) {
+        <div class="user-dropdown">
+          <div class="user-info">
+            @if (avatarUrl) {
+            <img class="dropdown-avatar" [src]="avatarUrl" alt="Profile">
+            } @else {
+            <span class="dropdown-avatar-fallback">{{ user.name.charAt(0) }}</span>
+            }
+            <span class="user-name">Hi, {{ user.name.split(' ')[0] }}</span>
+          </div>
+          <div class="dropdown-divider"></div>
+          <button class="dropdown-item danger" (click)="logout()">
+            <i class="ti ti-logout"></i> Logout
+          </button>
+          <button class="dropdown-item" (click)="openProfile()">
+            <i class="ti ti-user-circle"></i> Profile
+          </button>
+        </div>
+        }
+      </div>
+      } @else {
+      <button class="rd" aria-label="Login" (click)="openLogin()">
+        <i class="ti ti-user"></i>
+      </button>
+      }
     </div>
   </nav>
 

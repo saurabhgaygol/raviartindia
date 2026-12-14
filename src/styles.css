@@ -24,11 +24,13 @@
 }
 
 html {
-  scroll-behavior: smooth
+  scroll-behavior: smooth;
+  overflow-x: hidden;
 }
 
 body {
   margin: 0;
+  overflow-x: hidden;
   color: var(--brown);
   font: 400 14px/1.6 var(--sans);
   background: radial-gradient(1200px 600px at 10% 40%, #fff6e6 0, transparent 60%), radial-gradient(900px 500px at 90% 80%, #f7e6c8 0, transparent 60%), var(--cream)
@@ -439,4 +441,28 @@ img {
     opacity: 1 !important;
     transform: none !important
   }
+}
+
+/* ----- thin, theme-matching scrollbar for the whole site ----- */
+html {
+  scrollbar-width: thin;
+  scrollbar-color: var(--gold) rgba(251, 243, 229, .5);
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(251, 243, 229, .5);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--gold);
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #a3741f;
 }
